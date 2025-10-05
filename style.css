@@ -1,0 +1,349 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body utama */
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    line-height: 1.6;
+    background-image: url("bgstore.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Overlay */
+.overlay {
+    background-color: rgba(0, 0, 0, 0.25);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* Navbar */
+.navbar {
+    width: 100%;
+    background: #000;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-logo img {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #21cbf3;
+}
+
+/* Konten utama */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 120px;
+    /* biar tidak ketutup navbar */
+    z-index: 1;
+    position: relative;
+}
+
+/* Popup box */
+.popup {
+    max-width: 90%;
+    width: 500px;
+    background: rgba(255, 255, 255, 0.97);
+    padding: 35px 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    animation: fadeIn 0.7s ease-out;
+}
+
+/* Logo di dalam popup */
+.popup .logo {
+    display: block;
+    margin: 0 auto 20px;
+    width: 120px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    animation: zoomIn 0.8s ease-in-out;
+}
+
+/* Judul */
+.popup h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.popup p {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+/* Tombol umum */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: all 0.35s ease;
+    background-size: 300% 300%;
+    animation: gradientMove 6s ease infinite, pulseSoft 2.5s ease-in-out infinite;
+}
+
+/* Warna tombol */
+.btn-admin {
+    background: linear-gradient(135deg, #4CAF50, #43a047, #81c784);
+}
+
+.btn-admin:hover {
+    background-position: right center;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.55);
+}
+
+.btn-room {
+    background: linear-gradient(135deg, #8d6e63, #a1887f, #d7ccc8);
+}
+
+.btn-room:hover {
+    background-position: right center;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(141, 110, 99, 0.55);
+}
+
+.btn-cara {
+    background: linear-gradient(135deg, #f44336, #e53935, #ef9a9a);
+}
+
+.btn-cara:hover {
+    background-position: right center;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(244, 67, 54, 0.55);
+}
+
+/* Animasi tombol */
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes pulseSoft {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+/* Animasi box */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+    .nav-links {
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    .popup {
+        width: 90%;
+        padding: 25px 15px;
+    }
+
+    .popup h1 {
+        font-size: 18px;
+    }
+
+    .popup .logo {
+        width: 90px;
+    }
+
+    .nav-logo {
+        font-size: 18px;
+    }
+
+    .nav-logo img {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+/* Tombol utama "MASUK" */
+.button {
+    display: inline-block;
+    padding: 14px 28px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(135deg, #00c6ff, #0072ff, #21cbf3);
+    background-size: 300% 300%;
+    animation: gradientMove 5s ease infinite, pulseSoft 2.5s ease-in-out infinite;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 114, 255, 0.4);
+}
+
+/* Hover effect */
+.button:hover {
+    transform: scale(1.07);
+    background-position: right center;
+    box-shadow: 0 8px 22px rgba(0, 114, 255, 0.7);
+}
+
+/* Animasi gradien */
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Animasi pulse */
+@keyframes pulseSoft {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+/* Animasi untuk panah */
+.arrow {
+    font-size: 24px;
+    /* Ubah ukuran sesuai kebutuhan */
+    color: #333;
+    /* Ubah warna sesuai kebutuhan */
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.arrow i {
+    animation: moveArrow 1s linear infinite;
+}
+
+/* Tambahkan animasi untuk setiap panah agar bergeser secara berurutan */
+.arrow i:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.arrow i:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes moveArrow {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(5px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}

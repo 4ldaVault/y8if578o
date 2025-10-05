@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALDA JB | Kontak WhatsApp</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        /* Body utama */
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url("bgstore.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f0f4f8;
+            background: linear-gradient(45deg, #f0f4f8, #e1e8ef);
+            animation: gradientAnimation 10s ease infinite;
+        }
+        
+        @keyframes gradientAnimation {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        /* Navbar */
+        
+        .navbar {
+            width: 100%;
+            background: rgba(0, 0, 0, 1.0);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .nav-logo img {
+            width: 36px;
+            height: 36px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease, transform 0.3s ease;
+            padding: 10px 15px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+        
+        .nav-links a:hover {
+            color: #87CEEB;
+            transform: scale(1.1);
+        }
+        /* Underline animation */
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #87CEEB;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s ease;
+            z-index: 1;
+        }
+        
+        .nav-links a:hover::before {
+            transform: scaleX(1);
+        }
+        /* Konten utama */
+        
+        main {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 800px;
+            width: 95%;
+            margin: 20px auto;
+            transition: transform 0.3s ease-in-out;
+            margin-top: 100px;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        main:hover {
+            transform: translateY(-5px);
+        }
+        
+        .container {
+            text-align: left;
+            width: 100%;
+        }
+        
+        .popup {
+            text-align: center;
+            display: flex;
+            /* Use flexbox for vertical alignment */
+            flex-direction: column;
+            /* Stack children vertically */
+            align-items: center;
+            /* Center items horizontally */
+        }
+        
+        .logo {
+            width: 150px;
+            height: auto;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            font-size: 28px;
+        }
+        
+        p {
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            display: block;
+            /* Make buttons block-level for vertical stacking */
+            padding: 12px 24px;
+            margin: 10px auto;
+            /* Center buttons horizontally */
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.35s ease;
+            background-size: 300% 300%;
+            animation: gradientMove 6s ease infinite, pulseSoft 2.5s ease-in-out infinite;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+        }
+        
+        .btn-admin {
+            background: linear-gradient(135deg, #4CAF50, #43a047, #81c784);
+        }
+        
+        .btn-admin:hover {
+            background-position: right center;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.55);
+        }
+        
+        .btn-room {
+            background: linear-gradient(135deg, #8d6e63, #a1887f, #d7ccc8);
+        }
+        
+        .btn-room:hover {
+            background-position: right center;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(141, 110, 99, 0.55);
+        }
+        
+        .btn-cara {
+            background: linear-gradient(135deg, #f44336, #e53935, #ef9a9a);
+        }
+        
+        .btn-cara:hover {
+            background-position: right center;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.55);
+        }
+        /* Animasi tombol */
+        
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        @keyframes pulseSoft {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.03);
+            }
+        }
+        /* Responsif */
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+            }
+            .nav-links a {
+                padding: 6px 10px;
+                font-size: 14px;
+            }
+            .nav-logo {
+                font-size: 20px;
+            }
+            .nav-logo img {
+                width: 30px;
+                height: 30px;
+            }
+            main {
+                padding: 30px;
+                align-items: flex-start;
+            }
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="aldavaultlogo.jpg" alt="Logo Aldavault"> ALDAVAULT
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+            <li><a href="https://wa.me/6281210803489" target="_blank"><i class="fas fa-envelope"></i> Kontak</a></li>
+            <li><a href="https://www.instagram.com/alda.vault/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="popup">
+            <img src="aldavaultlogo.jpg" alt="Logo ALDA Vault - Toko Jual Beli Akun Game" class="logo" />
+            <h1 id="kontak">Kontak & Layanan</h1>
+            <p>Hubungi admin sesuai kebutuhan kamu</p>
+            <a href="" class="btn btn-admin" target="_blank">Admin 1 (Jual Beli Akun)</a>
+            <a href="" class="btn btn-admin" target="_blank">Admin 2 (Jasa Rekber)</a>
+            <a href="" class="btn btn-admin" target="_blank">Admin 3 (Jasa Post Akun)</a>
+            <h1 id="layanan">Layanan Tambahan</h1>
+            <a href="" class="btn btn-room" target="_blank">Sewa Room Tournament MLBB</a>
+            <a href="" class="btn btn-room" target="_blank">Dukung Kami</a>
+            <h1 id="panduan">Panduan</h1>
+            <a href="tryyy6.html" class="btn btn-cara" target="_blank">Cara Membeli Akun</a>
+            <a href="tryyy4.html" class="btn btn-cara" target="_blank">Cara Menjual Akun</a>
+            <a href="tryyy5.html" class="btn btn-cara" target="_blank">Cara Post Akun</a>
+        </div>
+    </main>
+</body>
+
+</html>
